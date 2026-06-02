@@ -1,16 +1,16 @@
 <?php
 
-require_once('./orm/PelangganORM.php');
+require_once('./orm/pelangganORM.php');
 
 if (isset($_POST['simpan'])) {
 
-    $pelanggan = PelangganORM::create();
+    $pelanggan = pelangganORM::create();
     $post = (object) $_POST;
 
-    $pelanggan->nama = $post->nama;
-    $pelanggan->email = $post->email;   
-    $pelanggan->alamat = $post->alamat;
-    $pelanggan->telepon = $post->telepon;
+    $pelanggan->Tipe_kamar = $post->Tipe_kamar;
+    $pelanggan->Harga = $post->Harga;   
+    $pelanggan->Status_tersedia = $post->Status_tersedia;
+    $pelanggan->email = $post->email;
 
      if ($pelanggan->save()) {
         echo "<script>alert('Data berhasil disimpan'); window.location.href='?page=pelanggan';</script>";
@@ -39,7 +39,7 @@ if (isset($_POST['simpan'])) {
 										<ul class="breadcrumb">
 											<li class="breadcrumb-item"><a href="index.php"><i
 														class="feather icon-home"></i></a></li>
-											<li class="breadcrumb-item"><a href="?page=pelanggan">Modul Pelanggan</a></li>
+											<li class="breadcrumb-item"><a href="?page=pelanggan">Modul pelanggan</a></li>
 										</ul>
 									</div>
 								</div>
@@ -53,50 +53,45 @@ if (isset($_POST['simpan'])) {
                                 
                                 <div class="card">
                                     <div class="card-header">
-                                        <h5>Form Pelanggan</h5>
+                                        <h5>Form pelanggan</h5>
                                     </div>
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <form action="?page=pelanggan/tambah" method="POST" onsubmit="return validateForm()">
                                                     <div class="mb-3">
-                                                        <label class="form-label" for="nama">Nama</label>
-                                                        <input type="text" class="form-control" id="nama" name="nama" placeholder="Enter nama" required>
+                                                        <label class="form-label" for="Tipe_kamar">Tipe Kamar</label>
+                                                        <input type="text" class="form-control" id="Tipe_kamar" name="Tipe_kamar" placeholder="Enter tipe kamar" required>
                                                     </div>
                                                     <div class="mb-3">
-                                                        <label class="form-label" for="alamat">Alamat</label>
-                                                        <textarea class="form-control" id="alamat" name="alamat" placeholder="Enter alamat" required></textarea>
+                                                        <label class="form-label" for="Harga">Harga</label>
+                                                        <input type="text" class="form-control" id="Harga" name="Harga" placeholder="Enter harga" required>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="Status_tersedia">Status tersedia</label>
+                                                        <input type="text" class="form-control" id="Status_tersedia" name="Status_tersedia" placeholder="Enter status tersedia" required>
                                                     </div>
                                                     <div class="mb-3">
                                                         <label class="form-label" for="email">Email</label>
                                                         <input type="email" class="form-control" id="email" name="email" placeholder="Enter email" required>
-                                                    </div>
-                                                    <div class="mb-3">
-                                                        <label class="form-label" for="telepon">Telepon</label>
-                                                        <input type="text" class="form-control" id="telepon" name="telepon" placeholder="Enter telepon" required>
                                                     </div>
                                                     <button type="submit" name="simpan" class="btn btn-primary mb-4">Submit</button>
                                                 </form>
 
                                                 <script>
                                                 function validateForm() {
-                                                    const nama = document.getElementById('nama').value.trim();
-                                                    const alamat = document.getElementById('alamat').value.trim();
+                                                    const Tipe_kamar = document.getElementById('Tipe_kamar').value.trim();
+                                                    const Harga = document.getElementById('Harga').value.trim();
+                                                    const Status_tersedia = document.getElementById('Status_tersedia').value.trim();
                                                     const email = document.getElementById('email').value.trim();
-                                                    const telepon = document.getElementById('telepon').value.trim();
 
-                                                    if (!nama || !alamat || !email || !telepon) {
+                                                    if (!Tipe_kamar || !Harga || !Status_tersedia ) {
                                                         alert('Semua field harus diisi');
                                                         return false;
                                                     }
 
                                                     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
                                                         alert('Email tidak valid');
-                                                        return false;
-                                                    }
-
-                                                    if (!/^\d+$/.test(telepon)) {
-                                                        alert('Telepon hanya boleh angka');
                                                         return false;
                                                     }
 

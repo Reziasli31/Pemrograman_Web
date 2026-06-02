@@ -1,9 +1,29 @@
 <?php
+$api_url = 'http://localhost/uts2026/HotelAPI.php';
 
-require_once('./orm/PelangganORM.php');
-
-$listPelanggan = PelangganORM::find_many();
-
+// Ambil response dan cek error
+$response = @file_get_contents($api_url);
+if ($response === false) {
+    // Tidak bisa menghubungi API
+    $listpelanggan = [];
+} else {
+    // Decode JSON dan cek error decode
+    $decoded = json_decode($response);
+    if (json_last_error() !== JSON_ERROR_NONE) {
+        $listpelanggan = [];
+    } else {
+        // Pastikan $decoded adalah array atau objek yang berisi array
+        if (is_array($decoded)) {
+            $listpelanggan = $decoded;
+        } elseif (is_object($decoded) && isset($decoded->data) && is_array($decoded->data)) {
+            // jika API membungkus data di properti "data"
+            $listpelanggan = $decoded->data;
+        } else {
+            // fallback: kosongkan
+            $listpelanggan = [];
+        }
+    }
+}
 ?>
 
 <!-- [ Main Content ] start -->
@@ -24,7 +44,7 @@ $listPelanggan = PelangganORM::find_many();
 										<ul class="breadcrumb">
 											<li class="breadcrumb-item"><a href="index.php"><i
 														class="feather icon-home"></i></a></li>
-											<li class="breadcrumb-item"><a href="?page=pelanggan">Modul Pelanggan</a></li>
+											<li class="breadcrumb-item"><a href="?page=pelanggan">Modul pelanggan</a></li>
 										</ul>
 									</div>
 								</div>
@@ -38,8 +58,8 @@ $listPelanggan = PelangganORM::find_many();
                                 <div class="card">
                                     <div class="card-header">
                                         <div style="flex: auto; justify-content: space-between; display: flex; align-items: center;">
-<h5>Data Pelanggan</h5>
-<a href="?page=pelanggan/tambah" class="btn btn-primary">Tambah Pelanggan</a>
+<h5>Data pelanggan</h5>
+<a href="?page=pelanggan/tambah" class="btn btn-primary">Tambah pelanggan</a>
                                         </div>
                                         
                                         
@@ -49,21 +69,22 @@ $listPelanggan = PelangganORM::find_many();
                                             <table class="table">
                                                 <thead>
                                                     <tr>
-                                                        <th>#</th>
-                                                        <th>Nama</th>
-                                                        <th>Email</th>
-                                                        <th>Telepon</th>
-                                                        <th>Aksi</th>
+                                                        <th>id</th>
+                                                        <th>Tipe Kamar</th>
+                                                        <th>Harga</th>
+                                                        <th>Status Tersedia</th>
+                                                        <th>email</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody style="color: white;">
-                                                    <?php if(count($listPelanggan) > 0): ?>
-                                                        <?php $no = 1; foreach($listPelanggan as $pelanggan): ?>
+                                                    <?php if(count($listpelanggan) > 0): ?>
+                                                        <?php $no = 1; foreach($listpelanggan as $pelanggan): ?>
                                                         <tr>
                                                             <td><?php echo $no++; ?></td>
-                                                            <td><?php echo $pelanggan->nama; ?></td>
+                                                            <td><?php echo $pelanggan->Tipe_kamar; ?></td>
+                                                            <td><?php echo $pelanggan->Harga; ?></td>
+                                                            <td><?php echo $pelanggan->Status_tersedia; ?></td>
                                                             <td><?php echo $pelanggan->email; ?></td>
-                                                            <td><?php echo $pelanggan->telepon; ?></td>
                                                             <td>
                                                                 <a href="?page=pelanggan/edit&id=<?php echo $pelanggan->id; ?>" class="btn btn-sm btn-warning">Edit</a>
                                                                 <a href="?page=pelanggan/delete&id=<?php echo $pelanggan->id; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Yakin ingin menghapus?')">Hapus</a>
